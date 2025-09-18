@@ -1,0 +1,28 @@
+pluginManagement {
+    repositories {
+        gradlePluginPortal()
+        google()
+        mavenCentral()
+    }
+}
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+// 动态注册各模块的 libs 目录
+rootDir.eachDir { subDir ->
+    if (new File(subDir, "build.gradle").exists()) {  // 确认是 Gradle 模块
+        dependencyResolutionManagement.repositories {
+            flatDir { dirs "${subDir.path}/libs" }
+        }
+    }
+}
+
+rootProject.name = "pro.android.as"
+include ':app'
+include ':game'
+
